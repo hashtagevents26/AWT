@@ -7,24 +7,24 @@ on:
 
 jobs:
   deploy:
-    name: SFTP Deploy
+    name: FTP Deploy
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up SSH key
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SFTP_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p ${{ secrets.SFTP_PORT }} ${{ secrets.SFTP_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
-
-      - name: Deploy via SFTP
-        run: |
-          rsync -avz --delete \
-            --exclude='.git*' \
-            --exclude='.github/' \
-            --exclude='README.md' \
-            -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.SFTP_PORT }} -o StrictHostKeyChecking=no" \
-            ./ ${{ secrets.SFTP_USERNAME }}@${{ secrets.SFTP_HOST }}:/public_html/wp-content/themes/hello-elementor/
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.SFTP_HOST }}
+          username: ${{ secrets.SFTP_USERNAME }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          port: 21
+          protocol: ftp
+          local-dir: ./
+          server-dir: /public_html/wp-content/themes/hello-elementor/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
