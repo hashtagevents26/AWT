@@ -22,7 +22,7 @@ jobs:
           port: 21
           protocol: ftp
           local-dir: ./
-          server-dir: /public_html/wp-content/themes/hello-elementor/
+          server-dir: /hashtagevents.co.uk/public_html/wp-content/themes/hello-elementor/
           exclude: |
             **/.git*
             **/.git*/**
